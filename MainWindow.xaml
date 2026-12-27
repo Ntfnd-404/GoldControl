@@ -1,0 +1,753 @@
+
+<Window x:Class="GoldControl.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:GoldControl.App"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="GoldControl"
+        Icon="Assets/Soni.ico"
+        Width="520"
+        Height="700"
+        MinWidth="460"
+        MinHeight="580"
+        MaxWidth="650"
+        Background="{DynamicResource GoldWindowBackground}"
+        Foreground="{DynamicResource GoldTextPrimary}"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        WindowStyle="None"
+        AllowsTransparency="False">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="42"
+                            ResizeBorderThickness="6"
+                            CornerRadius="12"
+                            GlassFrameThickness="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+
+        <SolidColorBrush x:Key="WindowBackground" Color="#0D1119"/>
+        <SolidColorBrush x:Key="CardBackground" Color="#191F2B"/>
+        <SolidColorBrush x:Key="CardBorder" Color="#293243"/>
+        <SolidColorBrush x:Key="TileBackground" Color="#222B3A"/>
+        <SolidColorBrush x:Key="TileBorder" Color="#303B4D"/>
+        <SolidColorBrush x:Key="MutedText" Color="#929FB2"/>
+        <SolidColorBrush x:Key="SecondaryText" Color="#BAC4D3"/>
+        <SolidColorBrush x:Key="BlueAccent" Color="{DynamicResource GoldAccentColor}"/>
+        <SolidColorBrush x:Key="PurpleAccent" Color="#B7A5FF"/>
+        <SolidColorBrush x:Key="GreenAccent" Color="#70DDA5"/>
+        <SolidColorBrush x:Key="OrangeAccent" Color="#F3B66D"/>
+
+        <Style x:Key="MainCard" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="{DynamicResource GoldSurfaceBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource GoldBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="19"/>
+            <Setter Property="Padding" Value="14"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <Style x:Key="MetricTile" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="{DynamicResource GoldSurfaceAltBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource GoldBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Padding" Value="13"/>
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="#F1F3F8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="1,0,0,11"/>
+        </Style>
+
+        <Style x:Key="MetricLabel" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource GoldTileHeadingBrush}"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="MetricValue" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="#F7F8FC"/>
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,5,0,0"/>
+        </Style>
+
+        <Style TargetType="{x:Type CheckBox}">
+            <Setter Property="Foreground" Value="#DCE3EF"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Foreground" Value="{DynamicResource GoldButtonForeground}"/>
+            <Setter Property="Background" Value="{DynamicResource GoldAccentBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Padding" Value="11,6"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderThickness="0"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="{DynamicResource GoldAccentHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.75"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="WindowCaptionButton" TargetType="{x:Type Button}">
+            <Setter Property="Foreground" Value="#C9D2E0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ChromeButton"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ChromeButton"
+                                        Property="Background"
+                                        Value="{DynamicResource GoldAccentHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ChromeButton"
+                                        Property="Opacity"
+                                        Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="WindowCloseButton"
+               TargetType="{x:Type Button}"
+               BasedOn="{StaticResource WindowCaptionButton}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C42B1C"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="{x:Type ScrollBar}">
+            <Setter Property="Width" Value="9"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#46536A"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent" Width="9">
+                            <Track x:Name="PART_Track"
+                                   IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.LineUpCommand"
+                                                  Opacity="0"
+                                                  IsHitTestVisible="False"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="ThumbBorder"
+                                                        Background="#46536A"
+                                                        CornerRadius="4"
+                                                        Margin="2,1"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver"
+                                                             Value="True">
+                                                        <Setter TargetName="ThumbBorder"
+                                                                Property="Background"
+                                                                Value="#71829D"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.LineDownCommand"
+                                                  Opacity="0"
+                                                  IsHitTestVisible="False"/>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type Expander}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Headset volume progress bar -->
+        <Style x:Key="HeadsetVolumeProgressStyle"
+               TargetType="{x:Type ProgressBar}">
+            <Setter Property="Height" Value="9"/>
+            <Setter Property="Minimum" Value="0"/>
+            <Setter Property="Maximum" Value="10"/>
+            <Setter Property="Background" Value="#111722"/>
+            <Setter Property="Foreground" Value="#8ABEFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ProgressBar}">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="5"
+                                ClipToBounds="True">
+                            <Grid>
+                                <Border x:Name="PART_Track"
+                                        Background="{TemplateBinding Background}"
+                                        CornerRadius="5"/>
+                                <Border x:Name="PART_Indicator"
+                                        HorizontalAlignment="Left"
+                                        Background="{TemplateBinding Foreground}"
+                                        CornerRadius="5"/>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Background="{DynamicResource GoldWindowBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="42"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- CUSTOM TITLE BAR -->
+        <Grid Grid.Row="0" Background="{DynamicResource GoldWindowBackground}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="46"/>
+                <ColumnDefinition Width="46"/>
+                <ColumnDefinition Width="46"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Margin="16,0,0,0"
+                        IsHitTestVisible="False">
+                <Image Source="Assets/Soni.ico"
+                       Width="18"
+                       Height="18"
+                       Stretch="Uniform"
+                       Margin="0,0,9,0"/>
+                <TextBlock Text="GoldControl"
+                           Foreground="{DynamicResource GoldTextPrimary}"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Button x:Name="MinimizeWindowButton"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Grid.Column="1"
+                    Padding="0"
+                    Content="&#xE921;"
+                    FontFamily="Segoe MDL2 Assets"
+                    FontSize="10"
+                    Click="MinimizeWindowButton_Click"
+                    Style="{StaticResource WindowCaptionButton}"/>
+
+            <Button x:Name="MaximizeWindowButton"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Grid.Column="2"
+                    Padding="0"
+                    Content="&#xE922;"
+                    FontFamily="Segoe MDL2 Assets"
+                    FontSize="10"
+                    Click="MaximizeWindowButton_Click"
+                    Style="{StaticResource WindowCaptionButton}"/>
+
+            <Button x:Name="CloseWindowButton"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Grid.Column="3"
+                    Padding="0"
+                    Content="&#xE8BB;"
+                    FontFamily="Segoe MDL2 Assets"
+                    FontSize="10"
+                    Click="CloseWindowButton_Click"
+                    Style="{StaticResource WindowCloseButton}"/>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel Margin="17,15,17,17">
+
+                <!-- HEADER -->
+                <Grid Margin="3,3,3,17">
+                    <TextBlock Text="GoldControl"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="#F7F8FC"
+                               VerticalAlignment="Center"/>
+                </Grid>
+
+                <!-- CONNECTION -->
+                <Border Style="{StaticResource MainCard}" Padding="14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="44"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Width="39"
+                                Height="39"
+                                CornerRadius="13"
+                                Background="#253A39"
+                                VerticalAlignment="Center">
+                            <Ellipse x:Name="StatusIndicator"
+                                     Width="11"
+                                     Height="11"
+                                     Fill="#8993A5"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Margin="10,0,0,0">
+                            <TextBlock Text="WIRELESS CONNECTION"
+                                       Style="{StaticResource MetricLabel}"/>
+                            <TextBlock x:Name="ConnectionStatus"
+                                       Text="Waiting for headset data"
+                                       Foreground="#F7F8FC"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Margin="0,4,0,0"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock x:Name="LastReportStatus"
+                                       Text="Waiting for first status report"
+                                       Foreground="{StaticResource MutedText}"
+                                       FontSize="10"
+                                       Margin="0,4,0,0"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <Image Grid.Column="2"
+                               Source="Assets/GoldHeadset.png"
+                               Width="55"
+                               Height="55"
+                               Stretch="Uniform"
+                               VerticalAlignment="Center"
+                               Margin="8,0,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- HEADSET METRICS -->
+                <Border Style="{StaticResource MainCard}">
+                    <StackPanel>
+                        <TextBlock Text="HEADSET METRICS"
+                                   Style="{StaticResource SectionTitle}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- BATTERY -->
+                            <Border Grid.Row="0"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="2"
+                                    Style="{StaticResource MetricTile}"
+                                    Margin="0,0,0,5">
+                                <StackPanel>
+                                    <TextBlock Text="BATTERY"
+                                               Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock x:Name="BatteryStatus"
+                                               Text="Unknown"
+                                               Style="{StaticResource MetricValue}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- WINDOWS VOLUME -->
+                            <Border Grid.Row="1"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="2"
+                                    Style="{StaticResource MetricTile}"
+                                    Margin="0,5,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="WINDOWS VOLUME"
+                                               Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock x:Name="WindowsVolumeStatus"
+                                               Text="Unavailable"
+                                               Foreground="#F5F6FA"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               TextWrapping="Wrap"
+                                               Margin="0,7,0,0"/>
+                                    <TextBlock x:Name="VolumeSyncStatus"
+                                               Text="Waiting for live headset volume"
+                                               Foreground="{StaticResource MutedText}"
+                                               FontSize="9"
+                                               TextWrapping="Wrap"
+                                               Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- HEADSET FEATURES -->
+                <Border Style="{StaticResource MainCard}">
+                    <StackPanel>
+                        <TextBlock Text="HEADSET FEATURES"
+                                   Style="{StaticResource SectionTitle}"/>
+
+                        <!-- MICROPHONE AND SURROUND -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0"
+                                    Style="{StaticResource MetricTile}"
+                                    Margin="0,0,5,0">
+                                <StackPanel>
+                                    <TextBlock Text="MICROPHONE"
+                                               Style="{StaticResource MetricLabel}"/>
+                                    <StackPanel Orientation="Horizontal"
+                                                Margin="0,9,0,0">
+                                        <Ellipse x:Name="MicIndicator"
+                                                 Width="8"
+                                                 Height="8"
+                                                 Fill="#8993A5"
+                                                 VerticalAlignment="Center"
+                                                 Margin="0,0,8,0"/>
+                                        <TextBlock x:Name="MicStatus"
+                                                   Text="Unknown"
+                                                   Foreground="#F5F6FA"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1"
+                                    Style="{StaticResource MetricTile}"
+                                    Margin="5,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="SURROUND"
+                                               Style="{StaticResource MetricLabel}"/>
+                                    <StackPanel Orientation="Horizontal"
+                                                Margin="0,9,0,0">
+                                        <Ellipse x:Name="VssIndicator"
+                                                 Width="8"
+                                                 Height="8"
+                                                 Fill="#8993A5"
+                                                 VerticalAlignment="Center"
+                                                 Margin="0,0,8,0"/>
+                                        <TextBlock x:Name="VssStatus"
+                                                   Text="Unknown"
+                                                   Foreground="#F5F6FA"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- FULL-WIDTH HEADSET VOLUME -->
+                        <Border Style="{StaticResource MetricTile}"
+                                Margin="0,10,0,0">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="HEADSET VOLUME"
+                                               Style="{StaticResource MetricLabel}"
+                                               VerticalAlignment="Center"/>
+
+                                    <TextBlock x:Name="VolumeStatus"
+                                               Grid.Column="1"
+                                               Text="Unknown"
+                                               Foreground="#F7F8FC"
+                                               FontSize="15"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+
+                                <ProgressBar x:Name="VolumeProgress"
+                                             Style="{StaticResource HeadsetVolumeProgressStyle}"
+                                             Minimum="0"
+                                             Maximum="10"
+                                             Value="0"
+                                             Margin="0,11,0,1"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- SETTINGS -->
+                <Border Style="{StaticResource MainCard}" Padding="13">
+                    <Expander IsExpanded="False" Background="Transparent">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="SETTINGS"
+                                           Foreground="#F5F6FA"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="Notifications and system tray"
+                                           Foreground="{StaticResource MutedText}"
+                                           FontSize="10"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Expander.Header>
+
+                        <StackPanel Margin="4,12,4,0">
+                            <TextBlock Text="APPEARANCE"
+                                       Foreground="{DynamicResource GoldTextSecondary}"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,7"/>
+                            <Grid Margin="0,0,0,7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Window background" Foreground="{DynamicResource GoldTextPrimary}" FontSize="11"/>
+                                    <TextBlock Text="Main window and Control Center" Foreground="{DynamicResource GoldTextMuted}" FontSize="9"/>
+                                </StackPanel>
+                                <Border x:Name="BackgroundColorPreview" Grid.Column="1" Width="25" Height="25" CornerRadius="5" BorderThickness="1" BorderBrush="{DynamicResource GoldBorderBrush}" Margin="0,0,7,0"/>
+                                <Button Grid.Column="2" Content="Choose" Padding="10,5" Click="ChooseBackgroundColorButton_Click"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Button colour" Foreground="{DynamicResource GoldTextPrimary}" FontSize="11"/>
+                                    <TextBlock Text="Buttons and interactive accents" Foreground="{DynamicResource GoldTextMuted}" FontSize="9"/>
+                                </StackPanel>
+                                <Border x:Name="ButtonColorPreview" Grid.Column="1" Width="25" Height="25" CornerRadius="5" BorderThickness="1" BorderBrush="{DynamicResource GoldBorderBrush}" Margin="0,0,7,0"/>
+                                <Button Grid.Column="2" Content="Choose" Padding="10,5" Click="ChooseButtonColorButton_Click"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Tile heading text" Foreground="{DynamicResource GoldTextPrimary}" FontSize="11"/>
+                                    <TextBlock Text="Battery, Surround and headset volume labels" Foreground="{DynamicResource GoldTextMuted}" FontSize="9"/>
+                                </StackPanel>
+                                <Border x:Name="TileHeadingColorPreview" Grid.Column="1" Width="25" Height="25" CornerRadius="5" BorderThickness="1" BorderBrush="{DynamicResource GoldBorderBrush}" Margin="0,0,7,0"/>
+                                <Button Grid.Column="2" Content="Choose" Padding="10,5" Click="ChooseTileHeadingColorButton_Click"/>
+                            </Grid>
+                            <Button Content="Reset to Windows colours"
+                                    HorizontalAlignment="Left"
+                                    Padding="10,5"
+                                    Margin="0,0,0,13"
+                                    Click="ResetColorsButton_Click"/>
+
+                            <TextBlock Text="FALLBACK / RESTORE PLAYBACK DEVICE"
+                                       Foreground="{StaticResource SecondaryText}"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,6"/>
+                            <Grid Margin="0,0,0,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="FallbackPlaybackDeviceCombo"
+                                          Grid.Column="0"
+                                          Style="{StaticResource GoldPlaybackComboBoxStyle}"
+                                          SelectionChanged="FallbackPlaybackDeviceCombo_SelectionChanged"
+                                          DropDownOpened="FallbackPlaybackDeviceCombo_DropDownOpened"
+                                          DisplayMemberPath="FriendlyName"/>
+                                <Button Grid.Column="1"
+                                        Content="Refresh"
+                                        Margin="7,0,0,0"
+                                        Padding="10,5"
+                                        Click="RefreshPlaybackDevicesButton_Click"/>
+                            </Grid>
+                            <TextBlock Text="GoldControl will switch Windows back to this selected output when the headset disconnects or powers off."
+                                       Foreground="{StaticResource MutedText}"
+                                       FontSize="10"
+                                       LineHeight="15"
+                                       TextWrapping="Wrap"
+                                       Margin="0,0,0,12"/>
+
+                            <CheckBox x:Name="VolumeOverlayCheck"
+                                      Content="Volume and microphone mute notifications"
+                                      Checked="SettingChanged"
+                                      Unchecked="SettingChanged"/>
+
+                            <CheckBox x:Name="ConnectionOverlayCheck"
+                                      Content="Power and connection notifications"
+                                      Checked="SettingChanged"
+                                      Unchecked="SettingChanged"/>
+
+                            <CheckBox x:Name="BatteryOverlayCheck"
+                                      Content="Enable battery and charging notifications"
+                                      Checked="SettingChanged"
+                                      Unchecked="SettingChanged"/>
+
+                            <StackPanel Margin="18,2,0,8">
+                                <CheckBox x:Name="Battery50Check"
+                                          Content="Battery below 50%"
+                                          Checked="SettingChanged"
+                                          Unchecked="SettingChanged"/>
+
+                                <CheckBox x:Name="Battery20Check"
+                                          Content="Battery below 20%"
+                                          Checked="SettingChanged"
+                                          Unchecked="SettingChanged"/>
+
+                                <CheckBox x:Name="Battery10Check"
+                                          Content="Battery below 10%"
+                                          Checked="SettingChanged"
+                                          Unchecked="SettingChanged"/>
+
+                                <CheckBox x:Name="ChargingAlertCheck"
+                                          Content="Charging started"
+                                          Checked="SettingChanged"
+                                          Unchecked="SettingChanged"/>
+
+                                <CheckBox x:Name="ChargingDisconnectedAlertCheck"
+                                          Content="Charging disconnected"
+                                          Checked="SettingChanged"
+                                          Unchecked="SettingChanged"/>
+
+                                <CheckBox x:Name="FullChargeAlertCheck"
+                                          Content="Fully charged"
+                                          Checked="SettingChanged"
+                                          Unchecked="SettingChanged"/>
+                            </StackPanel>
+
+                            <CheckBox x:Name="KeepInTrayCheck"
+                                      Content="Keep GoldControl running in system tray"
+                                      Checked="SettingChanged"
+                                      Unchecked="SettingChanged"/>
+                        </StackPanel>
+                    </Expander>
+                </Border>
+
+                <!-- DIAGNOSTICS -->
+                <Border Style="{StaticResource MainCard}" Padding="13">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,9">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="DIAGNOSTICS"
+                                           Foreground="#F5F6FA"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="Application activity and device reports"
+                                           Foreground="{StaticResource MutedText}"
+                                           FontSize="10"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+
+                            <Button x:Name="LogToggleButton"
+                                    Content="Hide log"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Padding="10,5"
+                                    Click="LogToggleButton_Click"/>
+                        </Grid>
+
+                        <TextBlock x:Name="LogPlaceholder"
+                                   Text="Diagnostic log hidden"
+                                   Foreground="{StaticResource MutedText}"
+                                   Visibility="Collapsed"/>
+
+                        <TextBox x:Name="DiagnosticLog"
+                                 Height="170"
+                                 Background="#111722"
+                                 Foreground="#B8C6D9"
+                                 BorderBrush="#303B4D"
+                                 BorderThickness="1"
+                                 Padding="9"
+                                 FontFamily="Consolas"
+                                 FontSize="10"
+                                 IsReadOnly="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 HorizontalScrollBarVisibility="Auto"
+                                 AcceptsReturn="True"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- VERSION -->
+                <TextBlock Text="v0.6.6"
+                           Foreground="{StaticResource MutedText}"
+                           FontSize="10"
+                           HorizontalAlignment="Center"
+                           Margin="0,2,0,5"/>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
